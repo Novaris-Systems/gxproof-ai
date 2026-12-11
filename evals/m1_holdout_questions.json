@@ -1,0 +1,17 @@
+{
+  "_comment": "Held-out questions for M1. Written after the first run of the 10 sample questions and BEFORE any retrieval change, then frozen. Used only to check that changes made to fix sample-question failures generalise; not part of the M1 'done when' gate. Expected sources were taken from the documents and the CSV (by reading them), not from search results.",
+  "cases": [
+    {"id": "H01", "question": "How long can dirty equipment wait before it has to be cleaned?", "source_kind": "sop", "expected": ["sf-en-001-equipment-cleaning#005"]},
+    {"id": "H02", "question": "Is human error accepted as a root cause?", "source_kind": "sop", "expected": ["sf-qa-002-investigation-and-root-cause-analysis#008"]},
+    {"id": "H03", "question": "What must be done if line clearance finds tablets from the previous product?", "source_kind": "sop", "expected": ["sf-pr-001-line-clearance#007"]},
+    {"id": "H04", "question": "What happens if the LOD is below the alert range but still within the limit?", "source_kind": "sop", "expected": ["sf-pr-002-wet-granulation-and-drying#005"]},
+    {"id": "H05", "question": "How long can a coating suspension be used after it is prepared?", "source_kind": "sop", "expected": ["sf-pr-004-film-coating#003"]},
+    {"id": "H06", "question": "What happens to tablets made since the last passing IPC check when a result fails?", "source_kind": "sop", "expected": ["sf-pr-003-tablet-compression-and-in-process-controls#007", "sf-qa-001-deviation-handling#009"]},
+    {"id": "H07", "question": "Which punch set was used to compress SF-24117 and what was its compression count?", "source_kind": "batch_record", "expected": ["bmr-sf-24117-paracetamol-500#005"]},
+    {"id": "H08", "question": "What turret speed was batch SF-24093 run at?", "source_kind": "batch_record", "expected": ["bmr-sf-24093-paracetamol-500#005"]},
+    {"id": "H09", "question": "Was there a spray rate problem during coating of SF-24109?", "source_kind": "batch_record", "expected": ["bmr-sf-24109-metformin-500-fc#006"]},
+    {"id": "H10", "question": "Previous deviations caused by worn punch tips", "source_kind": "deviation", "expected": ["past-deviations#DEV-2024-0037", "past-deviations#DEV-2025-0084", "past-deviations#DEV-2025-0091"]},
+    {"id": "H11", "question": "Has the fluid bed dryer temperature probe drifted before?", "source_kind": "deviation", "expected": ["past-deviations#DEV-2025-0087", "past-deviations#DEV-2025-0088", "past-deviations#DEV-2025-0135", "past-deviations#DEV-2026-0028", "past-deviations#DEV-2026-0087"]},
+    {"id": "H12", "question": "Data integrity deviations where IPC results were written before the test was done", "source_kind": "deviation", "expected": ["past-deviations#DEV-2025-0064", "past-deviations#DEV-2026-0092"]}
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "generated_at": "2026-12-11T20:46:38+00:00",
+  "embedder": "tfidf",
+  "top_k": 5,
+  "pass_rank": 3,
+  "settings_line": "heading weight 2, record embedding `full`, ID boost 0.1",
+  "cases": [
+    {
+      "id": "H01",
+      "question": "How long can dirty equipment wait before it has to be cleaned?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-en-001-equipment-cleaning#005"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-en-001-equipment-cleaning#005",
+          0.1869
+        ],
+        [
+          "past-deviations#DEV-2024-0096",
+          0.1797
+        ],
+        [
+          "past-deviations#DEV-2025-0149",
+          0.1789
+        ],
+        [
+          "past-deviations#DEV-2024-0013",
+          0.1785
+        ],
+        [
+          "past-deviations#DEV-2026-0031",
+          0.1783
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H02",
+      "question": "Is human error accepted as a root cause?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-qa-002-investigation-and-root-cause-analysis#008"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#008",
+          0.46
+        ],
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#013",
+          0.1433
+        ],
+        [
+          "sf-qa-006-training-and-qualification#000",
+          0.0642
+        ],
+        [
+          "past-deviations#DEV-2026-0012",
+          0.0334
+        ],
+        [
+          "past-deviations#DEV-2025-0025",
+          0.0331
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H03",
+      "question": "What must be done if line clearance finds tablets from the previous product?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-pr-001-line-clearance#007"
+      ],
+      "rank": null,
+      "top": [
+        [
+          "past-deviations#DEV-2026-0035",
+          0.2923
+        ],
+        [
+          "past-deviations#DEV-2025-0068",
+          0.2852
+        ],
+        [
+          "past-deviations#DEV-2026-0019",
+          0.2834
+        ],
+        [
+          "past-deviations#DEV-2025-0155",
+          0.283
+        ],
+        [
+          "past-deviations#DEV-2025-0160",
+          0.2777
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H04",
+      "question": "What happens if the LOD is below the alert range but still within the limit?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-pr-002-wet-granulation-and-drying#005"
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "sf-pr-002-wet-granulation-and-drying#008",
+          0.346
+        ],
+        [
+          "sf-pr-002-wet-granulation-and-drying#005",
+          0.2552
+        ],
+        [
+          "past-deviations#DEV-2026-0048",
+          0.2478
+        ],
+        [
+          "past-deviations#DEV-2024-0017",
+          0.2466
+        ],
+        [
+          "bmr-sf-24117-paracetamol-500#003",
+          0.2461
+        ]
+      ],
+      "rank_typed": 2
+    },
+    {
+      "id": "H05",
+      "question": "How long can a coating suspension be used after it is prepared?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-pr-004-film-coating#003"
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "past-deviations#DEV-2024-0024",
+          0.1985
+        ],
+        [
+          "sf-pr-004-film-coating#003",
+          0.1984
+        ],
+        [
+          "past-deviations#DEV-2024-0061",
+          0.1974
+        ],
+        [
+          "past-deviations#DEV-2024-0100",
+          0.1967
+        ],
+        [
+          "sf-pr-004-film-coating#001",
+          0.1563
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H06",
+      "question": "What happens to tablets made since the last passing IPC check when a result fails?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-pr-003-tablet-compression-and-in-process-controls#007",
+        "sf-qa-001-deviation-handling#009"
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#005",
+          0.2796
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#007",
+          0.1824
+        ],
+        [
+          "sf-qa-001-deviation-handling#002",
+          0.1633
+        ],
+        [
+          "past-deviations#DEV-2024-0002",
+          0.1613
+        ],
+        [
+          "past-deviations#DEV-2025-0016",
+          0.1611
+        ]
+      ],
+      "rank_typed": 2
+    },
+    {
+      "id": "H07",
+      "question": "Which punch set was used to compress SF-24117 and what was its compression count?",
+      "source_kind": "batch_record",
+      "expected": [
+        "bmr-sf-24117-paracetamol-500#005"
+      ],
+      "rank": 3,
+      "top": [
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#009",
+          0.485
+        ],
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#005",
+          0.4777
+        ],
+        [
+          "bmr-sf-24117-paracetamol-500#005",
+          0.4295
+        ],
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#009",
+          0.3893
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#004",
+          0.3843
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H08",
+      "question": "What turret speed was batch SF-24093 run at?",
+      "source_kind": "batch_record",
+      "expected": [
+        "bmr-sf-24093-paracetamol-500#005"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "bmr-sf-24093-paracetamol-500#005",
+          0.329
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#006",
+          0.2979
+        ],
+        [
+          "bmr-sf-24117-paracetamol-500#009",
+          0.2743
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#010",
+          0.256
+        ],
+        [
+          "past-deviations#DEV-2026-0040",
+          0.2201
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H09",
+      "question": "Was there a spray rate problem during coating of SF-24109?",
+      "source_kind": "batch_record",
+      "expected": [
+        "bmr-sf-24109-metformin-500-fc#006"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "bmr-sf-24109-metformin-500-fc#006",
+          0.2935
+        ],
+        [
+          "bmr-sf-24109-metformin-500-fc#007",
+          0.2921
+        ],
+        [
+          "bmr-sf-24109-metformin-500-fc#005",
+          0.2764
+        ],
+        [
+          "bmr-sf-24109-metformin-500-fc#000",
+          0.2354
+        ],
+        [
+          "bmr-sf-24109-metformin-500-fc#001",
+          0.2347
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H10",
+      "question": "Previous deviations caused by worn punch tips",
+      "source_kind": "deviation",
+      "expected": [
+        "past-deviations#DEV-2024-0037",
+        "past-deviations#DEV-2025-0084",
+        "past-deviations#DEV-2025-0091"
+      ],
+      "rank": 4,
+      "top": [
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#008",
+          0.0837
+        ],
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#012",
+          0.083
+        ],
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#007",
+          0.0818
+        ],
+        [
+          "past-deviations#DEV-2025-0084",
+          0.0788
+        ],
+        [
+          "past-deviations#DEV-2025-0091",
+          0.0784
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H11",
+      "question": "Has the fluid bed dryer temperature probe drifted before?",
+      "source_kind": "deviation",
+      "expected": [
+        "past-deviations#DEV-2025-0087",
+        "past-deviations#DEV-2025-0088",
+        "past-deviations#DEV-2025-0135",
+        "past-deviations#DEV-2026-0028",
+        "past-deviations#DEV-2026-0087"
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "sf-pr-002-wet-granulation-and-drying#001",
+          0.3799
+        ],
+        [
+          "past-deviations#DEV-2026-0028",
+          0.3574
+        ],
+        [
+          "past-deviations#DEV-2025-0087",
+          0.3563
+        ],
+        [
+          "past-deviations#DEV-2026-0087",
+          0.3558
+        ],
+        [
+          "sf-en-001-equipment-cleaning#002",
+          0.3524
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "H12",
+      "question": "Data integrity deviations where IPC results were written before the test was done",
+      "source_kind": "deviation",
+      "expected": [
+        "past-deviations#DEV-2025-0064",
+        "past-deviations#DEV-2026-0092"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "past-deviations#DEV-2026-0092",
+          0.2299
+        ],
+        [
+          "past-deviations#DEV-2025-0064",
+          0.2229
+        ],
+        [
+          "sf-qa-001-deviation-handling#002",
+          0.209
+        ],
+        [
+          "sf-qa-005-batch-record-review-and-release#004",
+          0.1662
+        ],
+        [
+          "past-deviations#DEV-2024-0020",
+          0.1433
+        ]
+      ],
+      "rank_typed": 1
+    }
+  ],
+  "passed": 10,
+  "passed_typed": 12,
+  "total": 12
+}

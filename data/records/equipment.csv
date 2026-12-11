@@ -1,0 +1,25 @@
+equipment_id,name,area,type,calibration_or_maintenance
+DSP-01,Dispensing booth with reverse laminar air flow,Dispensing,Facility,PM quarterly
+WB-03,"Weighing balance, 60 kg",Dispensing,Instrument,Calibration monthly; verification daily
+WB-05,"Weighing balance, 600 g",Dispensing,Instrument,Calibration monthly; verification daily
+RMG-01,"Rapid mixer granulator, 600 L",Granulation,Process equipment,PM quarterly
+FBD-01,"Fluid bed dryer, 300 kg",Granulation,Process equipment,PM quarterly; inlet temperature probe calibration quarterly
+MB-01,Moisture balance (loss on drying),Granulation,Instrument,Calibration monthly
+MLT-01,Multi mill,Granulation,Process equipment,PM quarterly
+BLD-01,"Octagonal blender, 1200 L",Blending,Process equipment,PM quarterly
+CMP-01,"Rotary tablet press, compression line 1, 35 stations",Compression,Process equipment,PM quarterly
+CMP-02,"Rotary tablet press, compression line 2, 27 stations",Compression,Process equipment,PM quarterly
+HT-01,"Tablet hardness tester, compression line 1",Compression,Instrument,Calibration quarterly
+HT-02,"Tablet hardness tester, compression line 2",Compression,Instrument,Calibration quarterly
+FT-01,Friability tester,Compression,Instrument,Calibration quarterly
+DT-01,Disintegration tester,Compression,Instrument,Calibration quarterly
+MD-02,"Metal detector, compression line 2",Compression,Instrument,Challenge test per batch; PM quarterly
+PS-04,"Punch set, 12.7 mm round biconvex (SF-P205)",Compression,Tooling,"Inspection every 250,000 compressions"
+PS-07,"Punch set, 13.0 mm round flat bevelled (SF-P101)",Compression,Tooling,"Inspection every 250,000 compressions"
+PS-09,"Punch set, 8.0 mm round flat (SF-P118)",Compression,Tooling,"Inspection every 250,000 compressions"
+PS-11,"Punch set, 7.0 mm round biconvex (SF-P242)",Compression,Tooling,"Inspection every 250,000 compressions"
+COT-01,"Perforated pan auto coater, 48 inch",Coating,Process equipment,PM quarterly; spray gun inspection monthly
+BPL-01,Blister packing line 1,Packaging,Process equipment,PM quarterly; sealing temperature sensor calibration quarterly
+AHU-07,"Air handling unit, compression block",Utilities,Utility,PM quarterly
+DH-02,"Dehumidifier, compression cubicles",Utilities,Utility,PM quarterly
+PW-01,Purified water generation and loop,Utilities,Utility,PM quarterly; conductivity sensor calibration quarterly

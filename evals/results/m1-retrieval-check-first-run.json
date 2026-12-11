@@ -1,0 +1,341 @@
+{
+  "generated_at": "2026-12-11T20:46:40+00:00",
+  "embedder": "tfidf",
+  "top_k": 5,
+  "pass_rank": 3,
+  "settings_line": "heading weight 1, record embedding `full`, ID boost 0.0",
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "What makes a deviation major rather than minor?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-qa-001-deviation-handling#007",
+        "sf-qa-001-deviation-handling#008",
+        "sf-qa-001-deviation-handling#005"
+      ],
+      "rank": null,
+      "top": [
+        [
+          "sf-qa-003-capa-management#003",
+          0.1182
+        ],
+        [
+          "sf-qa-001-deviation-handling#013",
+          0.113
+        ],
+        [
+          "sf-qa-001-deviation-handling#000",
+          0.1058
+        ],
+        [
+          "sf-qa-001-deviation-handling#006",
+          0.105
+        ],
+        [
+          "past-deviations#DEV-2025-0058",
+          0.1046
+        ]
+      ],
+      "rank_typed": 5
+    },
+    {
+      "id": "Q02",
+      "question": "When is a CAPA effectiveness check carried out, and what counts as effective?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-qa-003-capa-management#006",
+        "sf-qa-003-capa-management#007"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-qa-003-capa-management#006",
+          0.2259
+        ],
+        [
+          "sf-qa-003-capa-management#008",
+          0.1864
+        ],
+        [
+          "sf-qa-004-change-control#007",
+          0.1363
+        ],
+        [
+          "sf-qa-003-capa-management#004",
+          0.1165
+        ],
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#012",
+          0.1059
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q03",
+      "question": "Does an operator need approval before increasing the press speed during a run?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-pr-003-tablet-compression-and-in-process-controls#006"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#006",
+          0.3128
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#010",
+          0.2474
+        ],
+        [
+          "bmr-sf-24117-paracetamol-500#009",
+          0.244
+        ],
+        [
+          "past-deviations#DEV-2026-0040",
+          0.2156
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#004",
+          0.1841
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q04",
+      "question": "How often must punches be inspected for wear, and what is the wear limit?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-en-002-calibration-maintenance-and-tooling#006",
+        "sf-en-002-calibration-maintenance-and-tooling#007"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#007",
+          0.5476
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#009",
+          0.4786
+        ],
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#005",
+          0.4748
+        ],
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#008",
+          0.412
+        ],
+        [
+          "sf-en-002-calibration-maintenance-and-tooling#009",
+          0.4048
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q05",
+      "question": "Can someone work to a revised SOP before their training on the new version is recorded?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-qa-006-training-and-qualification#004",
+        "sf-qa-006-training-and-qualification#005",
+        "sf-qa-006-training-and-qualification#007"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-qa-006-training-and-qualification#004",
+          0.3231
+        ],
+        [
+          "sf-qa-006-training-and-qualification#007",
+          0.2033
+        ],
+        [
+          "past-deviations#DEV-2026-0003",
+          0.1912
+        ],
+        [
+          "sf-qa-004-change-control#006",
+          0.1887
+        ],
+        [
+          "sf-qa-006-training-and-qualification#008",
+          0.18
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q06",
+      "question": "Who has the authority to decide batch disposition after a deviation?",
+      "source_kind": "sop",
+      "expected": [
+        "sf-qa-005-batch-record-review-and-release#003"
+      ],
+      "rank": 1,
+      "top": [
+        [
+          "sf-qa-005-batch-record-review-and-release#003",
+          0.3604
+        ],
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#011",
+          0.2821
+        ],
+        [
+          "sf-qa-001-deviation-handling#012",
+          0.2312
+        ],
+        [
+          "sf-qa-005-batch-record-review-and-release#008",
+          0.1045
+        ],
+        [
+          "sf-qa-005-batch-record-review-and-release#006",
+          0.0966
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q07",
+      "question": "What did the 14:00 hardness check show for batch SF-24117?",
+      "source_kind": "batch_record",
+      "expected": [
+        "bmr-sf-24117-paracetamol-500#006"
+      ],
+      "rank": 3,
+      "top": [
+        [
+          "bmr-sf-24117-paracetamol-500#007",
+          0.2671
+        ],
+        [
+          "bmr-sf-24117-paracetamol-500#009",
+          0.2191
+        ],
+        [
+          "bmr-sf-24117-paracetamol-500#006",
+          0.1601
+        ],
+        [
+          "bmr-sf-24109-metformin-500-fc#004",
+          0.1517
+        ],
+        [
+          "past-deviations#DEV-2026-0024",
+          0.1327
+        ]
+      ],
+      "rank_typed": 3
+    },
+    {
+      "id": "Q08",
+      "question": "What was the loss on drying of the granules in batch SF-24117?",
+      "source_kind": "batch_record",
+      "expected": [
+        "bmr-sf-24117-paracetamol-500#003"
+      ],
+      "rank": null,
+      "top": [
+        [
+          "past-deviations#DEV-2026-0048",
+          0.3023
+        ],
+        [
+          "past-deviations#DEV-2024-0017",
+          0.3009
+        ],
+        [
+          "past-deviations#DEV-2024-0092",
+          0.2999
+        ],
+        [
+          "past-deviations#DEV-2025-0154",
+          0.2998
+        ],
+        [
+          "past-deviations#DEV-2025-0088",
+          0.2878
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q09",
+      "question": "Have we had hardness failures on compression line 2 before after someone raised the turret speed?",
+      "source_kind": "deviation",
+      "expected": [
+        "past-deviations#DEV-2026-0040"
+      ],
+      "rank": 2,
+      "top": [
+        [
+          "bmr-sf-24117-paracetamol-500#009",
+          0.3672
+        ],
+        [
+          "past-deviations#DEV-2026-0040",
+          0.3013
+        ],
+        [
+          "bmr-sf-24093-paracetamol-500#005",
+          0.2961
+        ],
+        [
+          "sf-pr-003-tablet-compression-and-in-process-controls#006",
+          0.2802
+        ],
+        [
+          "bmr-sf-24109-metformin-500-fc#003",
+          0.2697
+        ]
+      ],
+      "rank_typed": 1
+    },
+    {
+      "id": "Q10",
+      "question": "Which past deviations involved an operator working to a superseded SOP revision?",
+      "source_kind": "deviation",
+      "expected": [
+        "past-deviations#DEV-2024-0089",
+        "past-deviations#DEV-2025-0122",
+        "past-deviations#DEV-2026-0003",
+        "past-deviations#DEV-2026-0059"
+      ],
+      "rank": 5,
+      "top": [
+        [
+          "sf-qa-006-training-and-qualification#009",
+          0.4802
+        ],
+        [
+          "sf-qa-004-change-control#006",
+          0.4315
+        ],
+        [
+          "sf-qa-006-training-and-qualification#004",
+          0.4085
+        ],
+        [
+          "sf-qa-002-investigation-and-root-cause-analysis#009",
+          0.352
+        ],
+        [
+          "past-deviations#DEV-2025-0122",
+          0.3378
+        ]
+      ],
+      "rank_typed": 1
+    }
+  ],
+  "passed": 7,
+  "passed_typed": 9,
+  "total": 10
+}

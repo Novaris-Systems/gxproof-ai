@@ -1,0 +1,65 @@
+{
+  "_comment": "M1 acceptance questions. Pass = any chunk in `expected` appears at rank 1-3. `expected` lists the clause(s) or record(s) that answer the question; alternates are listed only where two adjacent clauses both answer it. Questions and expected sources were written before the first run and were not changed after seeing results. Synthetic Sahyadri Formulations corpus.",
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "What makes a deviation major rather than minor?",
+      "source_kind": "sop",
+      "expected": ["sf-qa-001-deviation-handling#007", "sf-qa-001-deviation-handling#008", "sf-qa-001-deviation-handling#005"]
+    },
+    {
+      "id": "Q02",
+      "question": "When is a CAPA effectiveness check carried out, and what counts as effective?",
+      "source_kind": "sop",
+      "expected": ["sf-qa-003-capa-management#006", "sf-qa-003-capa-management#007"]
+    },
+    {
+      "id": "Q03",
+      "question": "Does an operator need approval before increasing the press speed during a run?",
+      "source_kind": "sop",
+      "expected": ["sf-pr-003-tablet-compression-and-in-process-controls#006"]
+    },
+    {
+      "id": "Q04",
+      "question": "How often must punches be inspected for wear, and what is the wear limit?",
+      "source_kind": "sop",
+      "expected": ["sf-en-002-calibration-maintenance-and-tooling#006", "sf-en-002-calibration-maintenance-and-tooling#007"]
+    },
+    {
+      "id": "Q05",
+      "question": "Can someone work to a revised SOP before their training on the new version is recorded?",
+      "source_kind": "sop",
+      "expected": ["sf-qa-006-training-and-qualification#004", "sf-qa-006-training-and-qualification#005", "sf-qa-006-training-and-qualification#007"]
+    },
+    {
+      "id": "Q06",
+      "question": "Who has the authority to decide batch disposition after a deviation?",
+      "source_kind": "sop",
+      "expected": ["sf-qa-005-batch-record-review-and-release#003"]
+    },
+    {
+      "id": "Q07",
+      "question": "What did the 14:00 hardness check show for batch SF-24117?",
+      "source_kind": "batch_record",
+      "expected": ["bmr-sf-24117-paracetamol-500#006"]
+    },
+    {
+      "id": "Q08",
+      "question": "What was the loss on drying of the granules in batch SF-24117?",
+      "source_kind": "batch_record",
+      "expected": ["bmr-sf-24117-paracetamol-500#003"]
+    },
+    {
+      "id": "Q09",
+      "question": "Have we had hardness failures on compression line 2 before after someone raised the turret speed?",
+      "source_kind": "deviation",
+      "expected": ["past-deviations#DEV-2026-0040"]
+    },
+    {
+      "id": "Q10",
+      "question": "Which past deviations involved an operator working to a superseded SOP revision?",
+      "source_kind": "deviation",
+      "expected": ["past-deviations#DEV-2024-0089", "past-deviations#DEV-2025-0122", "past-deviations#DEV-2026-0003", "past-deviations#DEV-2026-0059"]
+    }
+  ]
+}
