@@ -1,0 +1,11 @@
+.env
+.gxproof/
+traces/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+evals/ci-results/
