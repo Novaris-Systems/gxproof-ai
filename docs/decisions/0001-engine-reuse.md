@@ -20,6 +20,7 @@ Copy, for now. Revisit when YantraProof starts its M1.
 ## Reasons
 
 1. **Visibility does not line up.** AeroProof is a private repository; GxProof is to be public. A public repository cannot depend on a private package that people cloning it cannot install. Extracting would first require deciding to publish the engine, which is the owner's call and a bigger step than this milestone.
+   *Update 2026-12-24:* AeroProof was made public on 2026-12-15, so this reason no longer holds. The decision still stands on reasons 2 and 3; condition (a) under "When to revisit" is now met.
 2. **Two cases are not enough to see the right seams.** GxProof already needs things AeroProof did not: CSV records cited by their own identifiers, a source-kind filter, identifier-aware ranking and heading weighting. Designing a shared interface from two examples tends to bake in the first one's assumptions. YantraProof will be the third example.
 3. **One milestone per pull request stays reviewable.** With a shared package, a GxProof milestone would also need a release of the package and a version bump in AeroProof — two or three coordinated pull requests instead of one.
 
