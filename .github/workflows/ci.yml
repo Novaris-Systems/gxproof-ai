@@ -27,9 +27,11 @@ jobs:
           python -m gxproof ingest
           python -m gxproof check --out evals/ci-results --fail-under 0.9
           python -m gxproof check --questions evals/m1_holdout_questions.json --name m1-holdout-check --out evals/ci-results
+      - name: M2 scripted runs through the approval gate (fails if any run or invariant fails)
+        run: python -m gxproof runall --out evals/ci-results
       - name: Upload check results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: m1-check-py${{ matrix.python-version }}
+          name: checks-py${{ matrix.python-version }}
           path: evals/ci-results/
