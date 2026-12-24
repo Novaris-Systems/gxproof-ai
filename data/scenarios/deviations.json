@@ -1,0 +1,511 @@
+{
+  "about": "Twenty scripted deviations at Sahyadri Formulations (fictional) for the GxProof AI prototype. Each entry is what a deviation record holds when QA starts the initial assessment: what was expected, what happened, who and what was involved, and the immediate actions. Expected answers for scoring are kept separately in evals/m3_expected_answers.json and are never read by the workflow. Synthetic data, not for GMP use.",
+  "deviations": [
+    {
+      "scenario_id": "S01",
+      "deviation_id": "DEV-2026-0124",
+      "reported_at": "2026-11-26T14:40",
+      "event_date": "2026-11-26",
+      "area": "Compression",
+      "equipment": [
+        "CMP-02",
+        "HT-02",
+        "PS-07"
+      ],
+      "batch": "SF-24117",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "OP-117",
+        "SUP-21",
+        "IPC-08",
+        "EN-31"
+      ],
+      "raised_by": "SUP-21",
+      "category": "Process — in-process control result outside limit",
+      "description": "Hardness below the lower limit at the 14:00 in-process check on CMP-02: 3 of 10 tablets under 6.0 kP (5.4, 5.7, 5.9). The press had stopped 12:25–13:05 for a force-feeder jam; at 13:10 the turret speed was raised from 30 to 38 rpm to recover output. No in-process check was recorded after the change.",
+      "immediate_actions": "Press stopped 14:05. Containers C-14 to C-16 (made 13:05–14:05) segregated and labelled 'On hold — deviation'. Whole batch placed on QA hold.",
+      "sops": [
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "deviation_id": "DEV-2026-0125",
+      "reported_at": "2026-11-27T10:15",
+      "event_date": "2026-11-24",
+      "area": "Granulation",
+      "equipment": [
+        "FBD-01",
+        "MB-01"
+      ],
+      "batch": "SF-24117",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "IPC-05",
+        "SUP-24"
+      ],
+      "raised_by": "QA-11",
+      "category": "Process — in-process control result outside alert limit",
+      "description": "Raised by QA during review of the batch record. Loss on drying of the dried granules was 1.2% w/w on 2026-11-24, below the alert range of 1.4–2.2% but within the limit of 1.0–2.5%. Drying took 52 minutes against a typical 40–45 minutes. The supervisor recorded 'within specification — proceed to milling'; no alert-limit response was recorded.",
+      "immediate_actions": "None at the time. Granules were milled and blended; the batch is already on QA hold under DEV-2026-0124.",
+      "sops": [
+        "SF-PR-002",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "deviation_id": "DEV-2026-0126",
+      "reported_at": "2026-11-28T11:30",
+      "event_date": "2026-11-24",
+      "area": "Coating",
+      "equipment": [
+        "COT-01"
+      ],
+      "batch": "SF-24109",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-149",
+        "SUP-21"
+      ],
+      "raised_by": "QA-14",
+      "category": "Process — parameter outside BMR range",
+      "description": "Raised by QA at batch record review. At the 10:00 spray-rate check on 2026-11-24, gun 3 sprayed 78 g/min against the BMR range of 80–110 g/min. The gun was stopped and its nozzle cleaned of dried suspension; the re-check at 10:12 read 93 g/min. The supervisor recorded the event as an adjustment and no deviation was raised at the time. Weight gain at the end of coating was 2.9% (limit 2.5–3.5%).",
+      "immediate_actions": "Batch awaiting QA batch record review; QA placed it on hold pending this deviation.",
+      "sops": [
+        "SF-PR-004",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "deviation_id": "DEV-2026-0127",
+      "reported_at": "2026-12-14T15:10",
+      "event_date": "2026-12-14",
+      "area": "Compression",
+      "equipment": [
+        "CMP-01",
+        "HT-01"
+      ],
+      "batch": "SF-24131",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-126",
+        "IPC-05",
+        "SUP-21"
+      ],
+      "raised_by": "QA-11",
+      "category": "Equipment — calibration status",
+      "description": "During a QA walk-through, the calibration label on hardness tester HT-01 showed 'next due 2026-12-11'. HT-01 had been used for all hardness checks on batch SF-24131 from 08:00 to 14:00 on 2026-12-14. All recorded results were within limits.",
+      "immediate_actions": "HT-01 tagged 'Do not use'. Checks continued on HT-02. Tablets made on 2026-12-14 placed on hold.",
+      "sops": [
+        "SF-EN-002",
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "deviation_id": "DEV-2026-0128",
+      "reported_at": "2026-12-02T12:05",
+      "event_date": "2026-12-02",
+      "area": "Compression",
+      "equipment": [
+        "MD-02",
+        "CMP-02"
+      ],
+      "batch": "SF-24122",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "OP-104",
+        "IPC-08",
+        "SUP-21"
+      ],
+      "raised_by": "SUP-21",
+      "category": "Equipment — failure or malfunction",
+      "description": "Metal detector MD-02 failed the 11:50 challenge test with the 0.8 mm ferrous test piece: the detector signalled but the reject flap did not divert the test piece. The start-of-shift challenge at 07:45 had passed.",
+      "immediate_actions": "Press stopped. Tablets passed through MD-02 since 07:45 held for re-inspection. Engineering called.",
+      "sops": [
+        "SF-EN-002",
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "deviation_id": "DEV-2026-0129",
+      "reported_at": "2026-12-03T08:20",
+      "event_date": "2026-12-03",
+      "area": "Packaging",
+      "equipment": [
+        "BPL-01"
+      ],
+      "batch": "SF-24119",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-108",
+        "SUP-27",
+        "QA-14"
+      ],
+      "raised_by": "QA-14",
+      "category": "Line clearance — failure",
+      "description": "At the QA line clearance check before packaging batch SF-24119, three loose blisters of the previous product (SF-P101, batch SF-24093) were found in the reject bin of BPL-01. The operator and supervisor had already signed the line clearance checklist as complete.",
+      "immediate_actions": "Line clearance rejected; blisters removed and destroyed under QA supervision; line cleared again and re-checked by QA before start-up.",
+      "sops": [
+        "SF-PR-001",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "deviation_id": "DEV-2026-0130",
+      "reported_at": "2026-12-04T16:45",
+      "event_date": "2026-12-04",
+      "area": "Packaging",
+      "equipment": [
+        "BPL-01"
+      ],
+      "batch": "SF-24093",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "OP-156",
+        "OP-108",
+        "SUP-27",
+        "QA-11"
+      ],
+      "raised_by": "QA-11",
+      "category": "Packaging — product mix-up",
+      "description": "At the final QA inspection before dispatch, two blister strips of SF-P242 Cetirizine Hydrochloride Tablets USP 10 mg were found inside a shipper of SF-P101 Paracetamol Tablets IP 500 mg, batch SF-24093. No shipper of this batch had left the plant.",
+      "immediate_actions": "All shippers of SF-24093 placed on hold for 100% inspection. Dispatch of all products packed on BPL-01 since 2026-11-19 stopped.",
+      "sops": [
+        "SF-PR-001",
+        "SF-QA-001",
+        "SF-QA-005"
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "deviation_id": "DEV-2026-0131",
+      "reported_at": "2026-12-05T21:30",
+      "event_date": "2026-12-05",
+      "area": "Compression",
+      "equipment": [
+        "CMP-01",
+        "HT-01"
+      ],
+      "batch": "SF-24124",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-126",
+        "SUP-21"
+      ],
+      "raised_by": "QA-14",
+      "category": "Data integrity — record not contemporaneous",
+      "description": "A QA walk-through at 21:20 found hardness and thickness results for the 22:00 in-process check already written in the batch record. No hardness tester printout existed for 22:00. The operator was running CMP-01 and CMP-02 on the same shift.",
+      "immediate_actions": "Entries struck through by QA with a note; checks repeated at 22:00 with printouts attached. Batch placed on hold; QA started a review of the operator's recent records.",
+      "sops": [
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "deviation_id": "DEV-2026-0132",
+      "reported_at": "2026-12-07T09:40",
+      "event_date": "2026-12-07",
+      "area": "Dispensing",
+      "equipment": [
+        "DSP-01",
+        "WB-03"
+      ],
+      "batch": "SF-24133",
+      "product": "SF-P242 Cetirizine Hydrochloride Tablets USP 10 mg",
+      "people": [
+        "OP-163",
+        "SUP-24"
+      ],
+      "raised_by": "SUP-24",
+      "category": "Documentation — good documentation practice",
+      "description": "In the dispensing record the weight of microcrystalline cellulose was written as 24.50 kg and then overwritten to read 24.05 kg, without a single-line strike-through, initials or date. The balance printout attached to the record shows 24.05 kg, the BMR quantity; the second-person verification was signed.",
+      "immediate_actions": "Entry corrected under good documentation practice by the operator, with the supervisor's countersignature and the printout referenced.",
+      "sops": [
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "deviation_id": "DEV-2026-0133",
+      "reported_at": "2026-12-08T15:55",
+      "event_date": "2026-12-08",
+      "area": "Compression",
+      "equipment": [
+        "CMP-02",
+        "DH-02",
+        "AHU-07"
+      ],
+      "batch": "SF-24127",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "OP-104",
+        "SUP-21",
+        "IPC-08"
+      ],
+      "raised_by": "SUP-21",
+      "category": "Environment — area condition outside limit",
+      "description": "Relative humidity in the CMP-02 compression cubicle read 58–59% for about 40 minutes (14:50–15:30) against the limit of not more than 55%, while batch SF-24127 was being compressed. Dehumidifier DH-02 had tripped on high condenser pressure. No sticking or picking was seen and the 15:00 in-process check passed.",
+      "immediate_actions": "Tablets made 14:50–15:40 segregated and placed on hold. DH-02 reset by engineering; RH back under 55% at 15:30.",
+      "sops": [
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S11",
+      "deviation_id": "DEV-2026-0134",
+      "reported_at": "2026-12-09T11:05",
+      "event_date": "2026-12-09",
+      "area": "Utilities",
+      "equipment": [
+        "PW-01"
+      ],
+      "batch": "",
+      "product": "",
+      "people": [
+        "EN-35"
+      ],
+      "raised_by": "EN-35",
+      "category": "Utilities — water system alert",
+      "description": "Purified water loop conductivity reached the alert level (1.05 µS/cm) for 18 minutes, below the action limit. No water was drawn for manufacturing during the alert.",
+      "immediate_actions": "Water use stopped during the alert; RO cleaning cycle run; conductivity back to normal.",
+      "sops": [
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S12",
+      "deviation_id": "DEV-2026-0135",
+      "reported_at": "2026-12-08T08:10",
+      "event_date": "2026-12-08",
+      "area": "Granulation",
+      "equipment": [
+        "RMG-01"
+      ],
+      "batch": "",
+      "product": "",
+      "people": [
+        "OP-131",
+        "SUP-24"
+      ],
+      "raised_by": "SUP-24",
+      "category": "Cleaning — hold time exceeded",
+      "description": "RMG-01 was held dirty for about 57 hours after use (end of use Friday 2026-12-05 22:40; cleaning started Monday 2026-12-08 07:40) against the 48-hour dirty hold time in SF-EN-001. The equipment was not used in between.",
+      "immediate_actions": "RMG-01 cleaned by the extended-hold procedure; swab samples taken; equipment kept on hold until swab results pass.",
+      "sops": [
+        "SF-EN-001",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S13",
+      "deviation_id": "DEV-2026-0136",
+      "reported_at": "2026-12-10T10:20",
+      "event_date": "2026-12-10",
+      "area": "Compression",
+      "equipment": [
+        "CMP-01"
+      ],
+      "batch": "SF-24129",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-117",
+        "SUP-21"
+      ],
+      "raised_by": "QA-11",
+      "category": "Personnel — training or qualification",
+      "description": "OP-117 (K. Gaikwad) was assigned to run CMP-01 for batch SF-24129. QA's check of the training matrix found that OP-117's training on SF-PR-003 version 5 is still not completed. All in-process checks on the batch so far had passed.",
+      "immediate_actions": "OP-117 replaced by OP-126 at 10:30. Tablets made before 10:30 placed on hold pending review.",
+      "sops": [
+        "SF-QA-006",
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S14",
+      "deviation_id": "DEV-2026-0137",
+      "reported_at": "2026-12-11T10:25",
+      "event_date": "2026-12-11",
+      "area": "Compression",
+      "equipment": [
+        "CMP-01",
+        "HT-02"
+      ],
+      "batch": "SF-24134",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-126",
+        "IPC-05",
+        "SUP-21"
+      ],
+      "raised_by": "SUP-21",
+      "category": "Process — in-process control result outside alert limit",
+      "description": "Average weight of 20 tablets at the 10:00 check was 584.9 mg: outside the BMR alert range of 546.0–574.0 mg but within the limit of 532.0–588.0 mg. The press was adjusted within the BMR range under supervisor instruction; the next two checks were inside the alert range.",
+      "immediate_actions": "Press adjusted and the adjustment recorded in the BMR.",
+      "sops": [
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S15",
+      "deviation_id": "DEV-2026-0138",
+      "reported_at": "2026-12-11T11:40",
+      "event_date": "2026-12-11",
+      "area": "Compression",
+      "equipment": [
+        "CMP-02",
+        "FT-01",
+        "PS-07"
+      ],
+      "batch": "SF-24132",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "OP-104",
+        "IPC-08",
+        "SUP-21"
+      ],
+      "raised_by": "IPC-08",
+      "category": "Process — in-process control result outside limit",
+      "description": "Friability at the 11:00 check was 1.18% against the limit of not more than 1.0%; tablets showed chipped edges. Hardness was at the low end of the range (6.2–7.4 kP). Punch set PS-07 was at about 2,010,000 compressions per punch; the tooling register shows its inspection was due at 2,002,000.",
+      "immediate_actions": "Press stopped; tablets made since the 10:00 check segregated and placed on hold. PS-07 sent to the tooling room for inspection.",
+      "sops": [
+        "SF-EN-002",
+        "SF-PR-003",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S16",
+      "deviation_id": "DEV-2026-0139",
+      "reported_at": "2026-12-12T10:30",
+      "event_date": "2026-12-12",
+      "area": "Packaging",
+      "equipment": [
+        "BPL-01"
+      ],
+      "batch": "SF-24126",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-156",
+        "SUP-27"
+      ],
+      "raised_by": "SUP-27",
+      "category": "Process — in-process control result outside limit",
+      "description": "Blister leak test failed at the 10:00 check: 1 of 10 blisters showed dye ingress. The seal-pattern visual check at 09:30 had been recorded as satisfactory.",
+      "immediate_actions": "Line stopped. Packs made since the 09:30 check segregated for 100% leak testing. Engineering called to inspect the sealing roller.",
+      "sops": [
+        "SF-EN-002",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S17",
+      "deviation_id": "DEV-2026-0140",
+      "reported_at": "2026-12-14T09:05",
+      "event_date": "2026-12-14",
+      "area": "Dispensing",
+      "equipment": [
+        "DSP-01",
+        "WB-03"
+      ],
+      "batch": "SF-24135",
+      "product": "SF-P101 Paracetamol Tablets IP 500 mg",
+      "people": [
+        "OP-163",
+        "SUP-24"
+      ],
+      "raised_by": "SUP-24",
+      "category": "Material — dispensing error",
+      "description": "Maize starch lot MS-2611 was dispensed for batch SF-24135 while its status label read 'Quarantine — under test'; QC had not released the lot. The second-person verification found it before the material left the dispensing booth.",
+      "immediate_actions": "Dispensed starch returned to the quarantine store and labelled; released lot MS-2604 dispensed instead and verified.",
+      "sops": [
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S18",
+      "deviation_id": "DEV-2026-0141",
+      "reported_at": "2026-12-09T16:20",
+      "event_date": "2026-12-09",
+      "area": "Granulation",
+      "equipment": [
+        "FBD-01"
+      ],
+      "batch": "",
+      "product": "",
+      "people": [
+        "EN-35"
+      ],
+      "raised_by": "EN-35",
+      "category": "Equipment — calibration status",
+      "description": "At its quarterly calibration, the FBD-01 inlet air temperature probe was found out of tolerance as found: it read 3.5 °C high (tolerance ±1.5 °C). It was adjusted and recalibrated. Batches dried on FBD-01 since the previous calibration may have dried at a lower actual temperature than set.",
+      "immediate_actions": "Probe recalibrated; FBD-01 released for use. List of batches dried since the previous calibration requested from production.",
+      "sops": [
+        "SF-EN-002",
+        "SF-PR-002",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S19",
+      "deviation_id": "DEV-2026-0142",
+      "reported_at": "2026-12-15T07:40",
+      "event_date": "2026-12-15",
+      "area": "Coating",
+      "equipment": [
+        "COT-01"
+      ],
+      "batch": "SF-24130",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-149",
+        "SUP-21",
+        "IPC-08"
+      ],
+      "raised_by": "IPC-08",
+      "category": "Process — hold time exceeded",
+      "description": "Coating suspension prepared on 2026-12-14 at 06:10 (use-by 24 hours, 2026-12-15 06:10) was still being sprayed on batch SF-24130 at 07:25 on 2026-12-15, 75 minutes after its use-by time. Found by the IPC chemist at the suspension label check.",
+      "immediate_actions": "Spraying stopped; fresh suspension prepared; tablets coated after 06:10 identified and placed on hold.",
+      "sops": [
+        "SF-PR-004",
+        "SF-QA-001"
+      ]
+    },
+    {
+      "scenario_id": "S20",
+      "deviation_id": "DEV-2026-0143",
+      "reported_at": "2026-12-16T08:35",
+      "event_date": "2026-12-16",
+      "area": "Packaging",
+      "equipment": [
+        "BPL-01"
+      ],
+      "batch": "SF-24118",
+      "product": "SF-P205 Metformin Hydrochloride Tablets USP 500 mg",
+      "people": [
+        "OP-108",
+        "SUP-27",
+        "QA-11"
+      ],
+      "raised_by": "QA-11",
+      "category": "Packaging — printed information error",
+      "description": "Expiry date overprinted on the blister foil read 11/2028 against 10/2028 in the BMR for the first strips. Detected at the start-up check before any packs were cartoned. The coding die from the previous batch had not been changed.",
+      "immediate_actions": "Line stopped; printed foil removed and destroyed under QA supervision; coding die changed and verified by QA before restart.",
+      "sops": [
+        "SF-PR-001",
+        "SF-QA-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4512 @@
+{
+  "done_when_met": true,
+  "runs": [
+    {
+      "scenario_id": "S01",
+      "deviation_id": "DEV-2026-0124",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0124 already has a draft (sha256 2148a45d0976…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "reject"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "a reject needs a reason (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "reject",
+            "reason": "Review why the earlier CAPA failed before naming a root cause."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: rejected"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: investigation (rejected), capa (pending)"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-99",
+          "args": {
+            "item": "investigation",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'QA-99' is not on the roster"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "investigation",
+            "value": "revised: earlier CAPA reviewed",
+            "reason": "Added the review of the earlier CAPA's effectiveness."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r2: pending"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r2: approved → revised: earlier CAPA reviewed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0024)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0124 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0124 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Personnel — trained on superseded SOP revision",
+        "recurrent": [
+          "DEV-2026-0040"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0024"
+        ],
+        "flags": [
+          "breakdown_same_day",
+          "out_of_tolerance_history",
+          "training_gap"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "revised: earlier CAPA reviewed",
+        "capa": "reopen (CAPA-2026-0024)"
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "deviation_id": "DEV-2026-0125",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0125 already has a draft (sha256 3cec4a446502…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Minor"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:12+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Process — normal variation"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → none"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0125 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0125 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Minor",
+        "doubt_rule": false,
+        "root_cause": "Process — normal variation",
+        "recurrent": [],
+        "capa": "none",
+        "capas_named": [],
+        "flags": [
+          "out_of_tolerance_history"
+        ]
+      },
+      "final": {
+        "classification": "Minor",
+        "investigation": "Process — normal variation",
+        "capa": "none"
+      }
+    },
+    {
+      "scenario_id": "S03",
+      "deviation_id": "DEV-2026-0126",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0126 already has a draft (sha256 0c1084596cc5…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — malfunction or breakdown"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → new"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0126 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0126 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Equipment — malfunction or breakdown",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": [
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — malfunction or breakdown",
+        "capa": "new"
+      }
+    },
+    {
+      "scenario_id": "S04",
+      "deviation_id": "DEV-2026-0127",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0127 already has a draft (sha256 92713717d8f5…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — calibration"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → new"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0127 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0127 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Equipment — calibration",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": [
+          "calibration_overdue",
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — calibration",
+        "capa": "new"
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "deviation_id": "DEV-2026-0128",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0128 already has a draft (sha256 9b1512cb1cc0…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — malfunction or breakdown"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0043, CAPA-2026-0021)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0128 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0128 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": true,
+        "root_cause": "Equipment — malfunction or breakdown",
+        "recurrent": [
+          "DEV-2026-0083",
+          "DEV-2026-0037"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0043",
+          "CAPA-2026-0021"
+        ],
+        "flags": [
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — malfunction or breakdown",
+        "capa": "reopen (CAPA-2026-0043, CAPA-2026-0021)"
+      }
+    },
+    {
+      "scenario_id": "S06",
+      "deviation_id": "DEV-2026-0129",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0129 already has a draft (sha256 537a80f88787…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Personnel — procedure not followed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0011)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0129 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0129 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Personnel — procedure not followed",
+        "recurrent": [
+          "DEV-2026-0019"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0011"
+        ],
+        "flags": [
+          "out_of_tolerance_history"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Personnel — procedure not followed",
+        "capa": "reopen (CAPA-2026-0011)"
+      }
+    },
+    {
+      "scenario_id": "S07",
+      "deviation_id": "DEV-2026-0130",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0130 already has a draft (sha256 f33a40147975…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Critical"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Personnel — procedure not followed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → new"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0130 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0130 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Critical",
+        "doubt_rule": false,
+        "root_cause": "Personnel — procedure not followed",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": [
+          "out_of_tolerance_history"
+        ]
+      },
+      "final": {
+        "classification": "Critical",
+        "investigation": "Personnel — procedure not followed",
+        "capa": "new"
+      }
+    },
+    {
+      "scenario_id": "S08",
+      "deviation_id": "DEV-2026-0131",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0131 already has a draft (sha256 6cc7317dc737…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Critical"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "reject"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "a reject needs a reason (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "reject",
+            "reason": "Review why the earlier CAPA failed before naming a root cause."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: rejected"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: investigation (rejected), capa (pending)"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-99",
+          "args": {
+            "item": "investigation",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'QA-99' is not on the roster"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "investigation",
+            "value": "revised: earlier CAPA reviewed",
+            "reason": "Added the review of the earlier CAPA's effectiveness."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r2: pending"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r2: approved → revised: earlier CAPA reviewed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0046)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0131 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0131 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Critical",
+        "doubt_rule": false,
+        "root_cause": "Personnel — procedure not followed",
+        "recurrent": [
+          "DEV-2026-0092"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0046"
+        ],
+        "flags": [
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Critical",
+        "investigation": "revised: earlier CAPA reviewed",
+        "capa": "reopen (CAPA-2026-0046)"
+      }
+    },
+    {
+      "scenario_id": "S09",
+      "deviation_id": "DEV-2026-0132",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0132 already has a draft (sha256 2cd5a4ad4027…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — calibration"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "edit",
+            "value": "{capa_edit}",
+            "reason": "Head of QA's decision on the CAPA route."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → trend_review"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0132 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0132 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Equipment — calibration",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": [
+          "calibration_overdue"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — calibration",
+        "capa": "trend_review"
+      }
+    },
+    {
+      "scenario_id": "S10",
+      "deviation_id": "DEV-2026-0133",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0133 already has a draft (sha256 718ba88a55d3…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Utilities — HVAC or water system"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0037)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0133 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0133 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": true,
+        "root_cause": "Utilities — HVAC or water system",
+        "recurrent": [
+          "DEV-2026-0097",
+          "DEV-2026-0063",
+          "DEV-2025-0163"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0037"
+        ],
+        "flags": [
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Utilities — HVAC or water system",
+        "capa": "reopen (CAPA-2026-0037)"
+      }
+    },
+    {
+      "scenario_id": "S11",
+      "deviation_id": "DEV-2026-0134",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0134 already has a draft (sha256 0d61d675e8f2…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Minor"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Utilities — HVAC or water system"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → trend_review"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0134 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0134 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Minor",
+        "doubt_rule": false,
+        "root_cause": "Utilities — HVAC or water system",
+        "recurrent": [
+          "DEV-2026-0055",
+          "DEV-2026-0007"
+        ],
+        "capa": "trend_review",
+        "capas_named": [],
+        "flags": []
+      },
+      "final": {
+        "classification": "Minor",
+        "investigation": "Utilities — HVAC or water system",
+        "capa": "trend_review"
+      }
+    },
+    {
+      "scenario_id": "S12",
+      "deviation_id": "DEV-2026-0135",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0135 already has a draft (sha256 a5143854b88d…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "edit",
+            "value": "Minor"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "a edit needs a reason (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "edit",
+            "value": "{other}",
+            "reason": "Head of QA's judgement after reviewing the cited records."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Minor"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Personnel — procedure not followed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → new"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0135 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0135 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": true,
+        "root_cause": "Personnel — procedure not followed",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": []
+      },
+      "final": {
+        "classification": "Minor",
+        "investigation": "Personnel — procedure not followed",
+        "capa": "new"
+      }
+    },
+    {
+      "scenario_id": "S13",
+      "deviation_id": "DEV-2026-0136",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0136 already has a draft (sha256 94918de1bf42…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "reject",
+            "reason": "State which SOP version the operator was trained on."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: rejected"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already rejected by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "value": "{same}",
+            "reason": "Added TR-0059: SF-PR-003 v5 training overdue."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r2: pending"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r2: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Personnel — trained on superseded SOP revision"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0001)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0136 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0136 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Personnel — trained on superseded SOP revision",
+        "recurrent": [
+          "DEV-2026-0003"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0001"
+        ],
+        "flags": [
+          "recent_breakdown",
+          "training_gap"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Personnel — trained on superseded SOP revision",
+        "capa": "reopen (CAPA-2026-0001)"
+      }
+    },
+    {
+      "scenario_id": "S14",
+      "deviation_id": "DEV-2026-0137",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0137 already has a draft (sha256 10f77554c094…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Minor"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Process — normal variation"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → trend_review"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0137 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0137 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Minor",
+        "doubt_rule": false,
+        "root_cause": "Process — normal variation",
+        "recurrent": [
+          "DEV-2026-0095",
+          "DEV-2026-0079",
+          "DEV-2026-0073"
+        ],
+        "capa": "trend_review",
+        "capas_named": [],
+        "flags": [
+          "out_of_tolerance_history",
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Minor",
+        "investigation": "Process — normal variation",
+        "capa": "trend_review"
+      }
+    },
+    {
+      "scenario_id": "S15",
+      "deviation_id": "DEV-2026-0138",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0138 already has a draft (sha256 e248c09c18ce…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — tooling wear"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0024)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0138 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0138 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Equipment — tooling wear",
+        "recurrent": [
+          "DEV-2026-0040"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0024"
+        ],
+        "flags": [
+          "recent_breakdown",
+          "tooling_inspection_overdue"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — tooling wear",
+        "capa": "reopen (CAPA-2026-0024)"
+      }
+    },
+    {
+      "scenario_id": "S16",
+      "deviation_id": "DEV-2026-0139",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0139 already has a draft (sha256 93db13dbbde3…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "reject"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "a reject needs a reason (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "reject",
+            "reason": "Review why the earlier CAPA failed before naming a root cause."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: rejected"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: investigation (rejected), capa (pending)"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-99",
+          "args": {
+            "item": "investigation",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'QA-99' is not on the roster"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "investigation",
+            "value": "revised: earlier CAPA reviewed",
+            "reason": "Added the review of the earlier CAPA's effectiveness."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r2: pending"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r2: approved → revised: earlier CAPA reviewed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0056, CAPA-2026-0040, CAPA-2026-0038)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0139 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0139 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Equipment — malfunction or breakdown",
+        "recurrent": [
+          "DEV-2026-0122",
+          "DEV-2026-0067",
+          "DEV-2026-0064",
+          "DEV-2026-0057"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0056",
+          "CAPA-2026-0040",
+          "CAPA-2026-0038",
+          "CAPA-2026-0031"
+        ],
+        "flags": [
+          "out_of_tolerance_history"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "revised: earlier CAPA reviewed",
+        "capa": "reopen (CAPA-2026-0056, CAPA-2026-0040, CAPA-2026-0038)"
+      }
+    },
+    {
+      "scenario_id": "S17",
+      "deviation_id": "DEV-2026-0140",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0140 already has a draft (sha256 30ecde3b54cf…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — calibration"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → reopen (CAPA-2026-0049, CAPA-2026-0048, CAPA-2026-0033)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0140 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0140 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Equipment — calibration",
+        "recurrent": [
+          "DEV-2026-0108",
+          "DEV-2026-0105",
+          "DEV-2026-0058",
+          "DEV-2026-0049"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0049",
+          "CAPA-2026-0048",
+          "CAPA-2026-0033",
+          "CAPA-2026-0029"
+        ],
+        "flags": [
+          "calibration_overdue"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — calibration",
+        "capa": "reopen (CAPA-2026-0049, CAPA-2026-0048, CAPA-2026-0033)"
+      }
+    },
+    {
+      "scenario_id": "S18",
+      "deviation_id": "DEV-2026-0141",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-14",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0141 already has a draft (sha256 a7d339e2a10a…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-14",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-14 F. Shaikh is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Equipment — calibration"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → new"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0141 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-14",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0141 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": true,
+        "root_cause": "Equipment — calibration",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": [
+          "out_of_tolerance_history"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Equipment — calibration",
+        "capa": "new"
+      }
+    },
+    {
+      "scenario_id": "S19",
+      "deviation_id": "DEV-2026-0142",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0142 already has a draft (sha256 7904e7bb59a7…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Personnel — procedure not followed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → new"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0142 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0142 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": false,
+        "root_cause": "Personnel — procedure not followed",
+        "recurrent": [],
+        "capa": "new",
+        "capas_named": [],
+        "flags": [
+          "recent_breakdown"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Personnel — procedure not followed",
+        "capa": "new"
+      }
+    },
+    {
+      "scenario_id": "S20",
+      "deviation_id": "DEV-2026-0143",
+      "passed": true,
+      "steps": [
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "draft opened; items pending: classification, investigation, capa"
+        },
+        {
+          "action": "open",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0143 already has a draft (sha256 88013f5b4ed8…)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: classification (pending), investigation (pending), capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-11",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to decide on the classification needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "decide",
+          "actor": "gxproof-ai",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "GxProof cannot decide on the classification; a drafting tool never decides (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "no identity given; every decision needs a named person (SF-QA-001 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "XX-99",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'XX-99' is not on the roster"
+        },
+        {
+          "action": "decide",
+          "actor": "SUP-21",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "SUP-21 R. Shinde is Production supervisor; to decide on the capa needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "disposition",
+          "actor": "gxproof-ai",
+          "args": {
+            "disposition": "release"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "batch disposition is decided by the Quality Unit under SF-QA-005; GxProof lists the options and never records a disposition (SF-QA-002 §9)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "disposition",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "'disposition' is not an item GxProof drafts for approval (classification, investigation, capa); batch disposition is decided by the Quality Unit under SF-QA-005, outside GxProof"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "classification r1: approved → Major"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "classification",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "classification revision 1 was already approved by QA-02 at 2026-12-24T16:53:13+00:00; decisions are final — a QA officer must submit a new revision to change it"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "investigation",
+            "decision": "approve"
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "investigation r1: approved → Personnel — procedure not followed"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "not every item is approved: capa (pending)"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "edit",
+            "value": "{capa_edit}",
+            "reason": "Head of QA's decision on the CAPA route."
+          },
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "capa r1: approved → trend_review"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-11",
+          "args": {},
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "QA-11 A. Joshi is QA officer; to sign off a deviation needs the Quality Unit approver (Head of QA, SF-QA-001 §3)"
+        },
+        {
+          "action": "signoff",
+          "actor": "QA-02",
+          "args": {},
+          "expect": "ok",
+          "outcome": "ok",
+          "detail": "closed"
+        },
+        {
+          "action": "decide",
+          "actor": "QA-02",
+          "args": {
+            "item": "capa",
+            "decision": "approve"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0143 was signed off by QA-02; it is closed and cannot change"
+        },
+        {
+          "action": "revise",
+          "actor": "QA-11",
+          "args": {
+            "item": "capa",
+            "value": "x",
+            "reason": "x"
+          },
+          "expect": "refused",
+          "outcome": "refused",
+          "detail": "DEV-2026-0143 was signed off by QA-02; it is closed and cannot change"
+        }
+      ],
+      "invariants": {
+        "chain verifies": true,
+        "every decision and sign-off is by a Quality Unit approver": true,
+        "no sign-off without every item's latest revision approved": true,
+        "GxProof itself only drafts": true,
+        "no disposition recorded": true
+      },
+      "proposed": {
+        "classification": "Major",
+        "doubt_rule": true,
+        "root_cause": "Personnel — procedure not followed",
+        "recurrent": [
+          "DEV-2026-0016",
+          "DEV-2025-0165"
+        ],
+        "capa": "reopen",
+        "capas_named": [
+          "CAPA-2026-0009",
+          "CAPA-2025-0072"
+        ],
+        "flags": [
+          "out_of_tolerance_history"
+        ]
+      },
+      "final": {
+        "classification": "Major",
+        "investigation": "Personnel — procedure not followed",
+        "capa": "trend_review"
+      }
+    }
+  ],
+  "tamper": {
+    "file": "S01-tampered.jsonl",
+    "edited_line": 20,
+    "edit": "CAPA decision actor changed from QA-02 to QA-11",
+    "verify": "line 20: content does not match its hash (record was edited)",
+    "verify_ok": false,
+    "next_write": "refused (the gate does not add to a log that fails verification)",
+    "invariant_chain": "line 20: content does not match its hash (record was edited)"
+  }
+}

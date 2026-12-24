@@ -1,0 +1,22 @@
+employee_id,name,job_title,gxproof_role
+QA-02,M. Deshpande,Head of Quality Assurance (Quality Unit approver),approver
+QA-11,A. Joshi,QA officer,qa_officer
+QA-14,F. Shaikh,QA officer,qa_officer
+PR-01,S. Patil,Head of Production,production_head
+SUP-21,R. Shinde,Production supervisor,supervisor
+SUP-24,G. Chavan,Production supervisor,supervisor
+SUP-27,N. Pathak,Packaging supervisor,supervisor
+IPC-05,N. Kulkarni,In-process control chemist,ipc
+IPC-08,H. Sawant,In-process control chemist,ipc
+EN-31,V. Jadhav,"Engineering technician, tooling and maintenance",engineering
+EN-35,Y. Kamble,Instrumentation and calibration technician,engineering
+OP-104,S. Pawar,Compression operator,operator
+OP-108,D. Salunkhe,Packaging operator,operator
+OP-117,K. Gaikwad,Compression operator,operator
+OP-121,A. Kale,Granulation operator,operator
+OP-126,M. Bhosale,Compression operator,operator
+OP-131,R. Thorat,Production operator (cleaning),operator
+OP-142,P. More,Granulation operator,operator
+OP-149,T. Jagtap,Coating operator,operator
+OP-156,V. Mane,Packaging operator,operator
+OP-163,S. Kadam,Dispensing operator,operator
