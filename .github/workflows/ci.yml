@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test-and-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Synthetic data is reproducible from its generator
+        run: python scripts/generate_synthetic_data.py --check
+      - name: Unit, data-integrity and retrieval tests
+        run: python -m pytest -q
+      - name: Build index and run the M1 sample-question check (offline)
+        run: |
+          python -m gxproof ingest
+          python -m gxproof check --out evals/ci-results --fail-under 0.9
+          python -m gxproof check --questions evals/m1_holdout_questions.json --name m1-holdout-check --out evals/ci-results
+      - name: Upload check results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-check-py${{ matrix.python-version }}
+          path: evals/ci-results/
